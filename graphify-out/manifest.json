@@ -192,9 +192,9 @@
     "semantic_hash": ""
   },
   "lib/screens/review_screen.dart": {
-    "mtime": 1791057421.9905498,
-    "seen": 1791118180.2841625,
-    "ast_hash": "835210d6037d254df250d392475c376c",
+    "mtime": 1792339798.3901198,
+    "seen": 1792339888.882561,
+    "ast_hash": "9b8d81c352eddd97b1ff01e7b15e9956",
     "semantic_hash": ""
   },
   "lib/screens/settings_screen.dart": {
@@ -960,9 +960,9 @@
     "semantic_hash": ""
   },
   "lib/services/review_question_service.dart": {
-    "mtime": 1791136581.5518088,
-    "seen": 1791279587.8605745,
-    "ast_hash": "465ccec64dd75fb66bf0fbf0b8f44c58",
+    "mtime": 1792339749.8717115,
+    "seen": 1792339888.882561,
+    "ast_hash": "e796d0fe418c012440b3cdafcc68bf78",
     "semantic_hash": ""
   },
   ".agents/rules/release-builds.md": {
@@ -1035,12 +1035,6 @@
     "mtime": 1792006411.3025293,
     "seen": 1792008979.4397678,
     "ast_hash": "4fb638482bc41462044a492db42718ff",
-    "semantic_hash": ""
-  },
-  "ci_log.txt": {
-    "mtime": 1792064082.4717553,
-    "seen": 1792065559.1347008,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": ""
   }
 }

@@ -91,9 +91,13 @@ class ReviewQuestionService {
       _completedQuestions.clear();
     }
 
-    // Pre-make the first 5 questions immediately in background
-    for (int i = 0; i < 5 && i < _currentSessionQueue.length; i++) {
-      getOrPrepareQuestion(i, context: context);
+    // Prioritize question 0 first, then lazily warm up the 2 upcoming questions
+    if (_currentSessionQueue.isNotEmpty) {
+      getOrPrepareQuestion(0, context: context).then((_) {
+        for (int i = 1; i <= 2 && i < _currentSessionQueue.length; i++) {
+          getOrPrepareQuestion(i, context: context);
+        }
+      });
     }
   }
 

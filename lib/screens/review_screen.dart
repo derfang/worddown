@@ -37,6 +37,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
   final AudioPlayer _audioPlayer = AudioPlayer();
 
   PreparedReviewQuestion? _activePreparedQuestion;
+  bool _isTransitioning = false;
 
   @override
   void initState() {
@@ -61,8 +62,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
     if (cachedFirst != null) {
       _applyQuestion(cachedFirst);
       _isLoading = false;
-      // Proactively pre-make remaining upcoming questions
-      for (int i = 1; i <= 4 && i < _dueWords.length; i++) {
+      // Proactively pre-make the 2 upcoming questions
+      for (int i = 1; i <= 2 && i < _dueWords.length; i++) {
         _reviewService.getOrPrepareQuestion(i, context: context);
       }
     } else {
@@ -107,25 +108,22 @@ class _ReviewScreenState extends State<ReviewScreen> {
     if (_currentIndex >= _dueWords.length) {
       setState(() {
         _isLoading = false;
+        _isTransitioning = false;
         _currentDictWord = null;
       });
       return;
     }
 
-    // Keep the next 4 questions constantly pre-made
-    for (int offset = 1; offset <= 4; offset++) {
-      _reviewService.getOrPrepareQuestion(
-        _currentIndex + offset,
-        context: context,
-      );
-    }
-
+    // 1. Prioritize and await the current question first
     final prepared = await _reviewService.getOrPrepareQuestion(
       _currentIndex,
       context: context,
     );
 
-    if (!mounted) return;
+    if (!mounted) {
+      _isTransitioning = false;
+      return;
+    }
 
     if (prepared == null) {
       print(
@@ -139,7 +137,19 @@ class _ReviewScreenState extends State<ReviewScreen> {
     setState(() {
       _applyQuestion(prepared);
       _isLoading = false;
+      _isTransitioning = false;
     });
+
+    // 2. Lazily warm up the next 2 upcoming cards in the background
+    for (int offset = 1; offset <= 2; offset++) {
+      final nextIdx = _currentIndex + offset;
+      if (nextIdx < _dueWords.length) {
+        _reviewService.getOrPrepareQuestion(
+          nextIdx,
+          context: context,
+        );
+      }
+    }
   }
 
   void _shuffleQuestionType() {
@@ -404,12 +414,21 @@ class _ReviewScreenState extends State<ReviewScreen> {
   }
 
   void _proceedToNext() {
+    if (_isTransitioning) return;
+    _isTransitioning = true;
     _stopAllAudio();
     _reviewService.deleteExampleAudio(_currentIndex);
     setState(() {
+      _isLoading = true;
+      _showWordDetails = false;
       _currentIndex++;
     });
-    _loadNextWord();
+    // Brief transition delay to provide clean visual feedback
+    Future.delayed(const Duration(milliseconds: 120), () {
+      if (mounted) {
+        _loadNextWord();
+      }
+    });
   }
 
   @override
