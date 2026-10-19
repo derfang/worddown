@@ -3559,28 +3559,6 @@
       "source_location": null
     },
     {
-      "id": "lib_screens_home_screen_homescreen",
-      "label": "HomeScreen",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "home_screen.dart",
-      "file_type": "code",
-      "norm_label": "homescreen",
-      "source_file": "lib/screens/home_screen.dart",
-      "source_location": null
-    },
-    {
-      "id": "lib_screens_home_screen_homescreenstate",
-      "label": "_HomeScreenState",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "home_screen.dart",
-      "file_type": "code",
-      "norm_label": "_homescreenstate",
-      "source_file": "lib/screens/home_screen.dart",
-      "source_location": null
-    },
-    {
       "id": "lib_screens_home_screen_initstate",
       "label": "initState",
       "_origin": "ast",
@@ -4446,6 +4424,28 @@
       "community_name": "main.dart",
       "file_type": "code",
       "norm_label": "main",
+      "source_file": "lib/main.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_main_splashloadingscreen",
+      "label": "SplashLoadingScreen",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "main.dart",
+      "file_type": "code",
+      "norm_label": "splashloadingscreen",
+      "source_file": "lib/main.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_main_splashloadingscreenstate",
+      "label": "_SplashLoadingScreenState",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "main.dart",
+      "file_type": "code",
+      "norm_label": "_splashloadingscreenstate",
       "source_file": "lib/main.dart",
       "source_location": null
     },
@@ -6759,13 +6759,35 @@
       "source_location": "L3"
     },
     {
+      "id": "dart_io",
+      "label": "dart:io",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "dart:io",
+      "source_file": null,
+      "source_location": null
+    },
+    {
       "id": "directory",
       "label": "Directory",
       "_origin": "ast",
       "community": 25,
-      "community_name": "cache_manager_test.dart",
+      "community_name": "cache_healing_test.dart",
       "file_type": "code",
       "norm_label": "directory",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "package_flutter_test_flutter_test_dart",
+      "label": "package:flutter_test/flutter_test.dart",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "package:flutter_test/flutter_test.dart",
       "source_file": null,
       "source_location": null
     },
@@ -6774,9 +6796,20 @@
       "label": "package:path_provider_platform_interface/path_provider_platform_interface.dart",
       "_origin": "ast",
       "community": 25,
-      "community_name": "cache_manager_test.dart",
+      "community_name": "cache_healing_test.dart",
       "file_type": "code",
       "norm_label": "package:path_provider_platform_interface/path_provider_platform_interface.dart",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "package_word_down_main_dart",
+      "label": "package:word_down/main.dart",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "package:word_down/main.dart",
       "source_file": null,
       "source_location": null
     },
@@ -6785,10 +6818,120 @@
       "label": "package:word_down/services/cache_manager_service.dart",
       "_origin": "ast",
       "community": 25,
-      "community_name": "cache_manager_test.dart",
+      "community_name": "cache_healing_test.dart",
       "file_type": "code",
       "norm_label": "package:word_down/services/cache_manager_service.dart",
       "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "package_word_down_services_media_cache_service_dart",
+      "label": "package:word_down/services/media_cache_service.dart",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "package:word_down/services/media_cache_service.dart",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "package_word_down_services_progress_service_dart",
+      "label": "package:word_down/services/progress_service.dart",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "package:word_down/services/progress_service.dart",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "package_word_down_services_wordup_api_dart",
+      "label": "package:word_down/services/wordup_api.dart",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "package:word_down/services/wordup_api.dart",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "pathproviderplatform",
+      "label": "PathProviderPlatform",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "pathproviderplatform",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "test_cache_healing_test",
+      "label": "cache_healing_test.dart",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "cache_healing_test.dart",
+      "source_file": "test/cache_healing_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "test_cache_healing_test_fakepathproviderplatform",
+      "label": "FakePathProviderPlatform",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "fakepathproviderplatform",
+      "source_file": "test/cache_healing_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "test_cache_healing_test_getapplicationdocumentspath",
+      "label": "getApplicationDocumentsPath",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "getapplicationdocumentspath",
+      "source_file": "test/cache_healing_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "test_cache_healing_test_gettemporarypath",
+      "label": "getTemporaryPath",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "gettemporarypath",
+      "source_file": "test/cache_healing_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "test_cache_healing_test_main",
+      "label": "main",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "main",
+      "source_file": "test/cache_healing_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "test_cache_healing_test_tempdir",
+      "label": "tempDir",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "tempdir",
+      "source_file": "test/cache_healing_test.dart",
       "source_location": null
     },
     {
@@ -6796,9 +6939,20 @@
       "label": "cache_manager_test.dart",
       "_origin": "ast",
       "community": 25,
-      "community_name": "cache_manager_test.dart",
+      "community_name": "cache_healing_test.dart",
       "file_type": "code",
       "norm_label": "cache_manager_test.dart",
+      "source_file": "test/cache_manager_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "test_cache_manager_test_fakepathproviderplatform",
+      "label": "FakePathProviderPlatform",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "fakepathproviderplatform",
       "source_file": "test/cache_manager_test.dart",
       "source_location": null
     },
@@ -6807,7 +6961,7 @@
       "label": "getApplicationDocumentsPath",
       "_origin": "ast",
       "community": 25,
-      "community_name": "cache_manager_test.dart",
+      "community_name": "cache_healing_test.dart",
       "file_type": "code",
       "norm_label": "getapplicationdocumentspath",
       "source_file": "test/cache_manager_test.dart",
@@ -6818,7 +6972,7 @@
       "label": "getTemporaryPath",
       "_origin": "ast",
       "community": 25,
-      "community_name": "cache_manager_test.dart",
+      "community_name": "cache_healing_test.dart",
       "file_type": "code",
       "norm_label": "gettemporarypath",
       "source_file": "test/cache_manager_test.dart",
@@ -6829,7 +6983,7 @@
       "label": "main",
       "_origin": "ast",
       "community": 25,
-      "community_name": "cache_manager_test.dart",
+      "community_name": "cache_healing_test.dart",
       "file_type": "code",
       "norm_label": "main",
       "source_file": "test/cache_manager_test.dart",
@@ -6840,10 +6994,109 @@
       "label": "tempDir",
       "_origin": "ast",
       "community": 25,
-      "community_name": "cache_manager_test.dart",
+      "community_name": "cache_healing_test.dart",
       "file_type": "code",
       "norm_label": "tempdir",
       "source_file": "test/cache_manager_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "test_sync_merge_test",
+      "label": "sync_merge_test.dart",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "sync_merge_test.dart",
+      "source_file": "test/sync_merge_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "test_sync_merge_test_fakepathproviderplatform",
+      "label": "FakePathProviderPlatform",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "fakepathproviderplatform",
+      "source_file": "test/sync_merge_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "test_sync_merge_test_getapplicationdocumentspath",
+      "label": "getApplicationDocumentsPath",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "getapplicationdocumentspath",
+      "source_file": "test/sync_merge_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "test_sync_merge_test_getapplicationsupportpath",
+      "label": "getApplicationSupportPath",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "getapplicationsupportpath",
+      "source_file": "test/sync_merge_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "test_sync_merge_test_gettemporarypath",
+      "label": "getTemporaryPath",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "gettemporarypath",
+      "source_file": "test/sync_merge_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "test_sync_merge_test_main",
+      "label": "main",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "main",
+      "source_file": "test/sync_merge_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "test_sync_merge_test_tempdir",
+      "label": "tempDir",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "tempdir",
+      "source_file": "test/sync_merge_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "test_widget_test",
+      "label": "widget_test.dart",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "widget_test.dart",
+      "source_file": "test/widget_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "test_widget_test_main",
+      "label": "main",
+      "_origin": "ast",
+      "community": 25,
+      "community_name": "cache_healing_test.dart",
+      "file_type": "code",
+      "norm_label": "main",
+      "source_file": "test/widget_test.dart",
       "source_location": null
     },
     {
@@ -7701,7 +7954,7 @@
       "label": "encryptor.dart",
       "_origin": "ast",
       "community": 30,
-      "community_name": "cache_healing_test.dart",
+      "community_name": "dart:convert",
       "file_type": "code",
       "norm_label": "encryptor.dart",
       "source_file": "bin/encryptor.dart",
@@ -7712,7 +7965,7 @@
       "label": "main",
       "_origin": "ast",
       "community": 30,
-      "community_name": "cache_healing_test.dart",
+      "community_name": "dart:convert",
       "file_type": "code",
       "norm_label": "main",
       "source_file": "bin/encryptor.dart",
@@ -7723,20 +7976,9 @@
       "label": "dart:convert",
       "_origin": "ast",
       "community": 30,
-      "community_name": "cache_healing_test.dart",
+      "community_name": "dart:convert",
       "file_type": "code",
       "norm_label": "dart:convert",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "dart_io",
-      "label": "dart:io",
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "cache_healing_test.dart",
-      "file_type": "code",
-      "norm_label": "dart:io",
       "source_file": null,
       "source_location": null
     },
@@ -7745,164 +7987,10 @@
       "label": "dart:typed_data",
       "_origin": "ast",
       "community": 30,
-      "community_name": "cache_healing_test.dart",
+      "community_name": "dart:convert",
       "file_type": "code",
       "norm_label": "dart:typed_data",
       "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "package_word_down_services_media_cache_service_dart",
-      "label": "package:word_down/services/media_cache_service.dart",
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "cache_healing_test.dart",
-      "file_type": "code",
-      "norm_label": "package:word_down/services/media_cache_service.dart",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "package_word_down_services_wordup_api_dart",
-      "label": "package:word_down/services/wordup_api.dart",
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "cache_healing_test.dart",
-      "file_type": "code",
-      "norm_label": "package:word_down/services/wordup_api.dart",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "test_cache_healing_test",
-      "label": "cache_healing_test.dart",
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "cache_healing_test.dart",
-      "file_type": "code",
-      "norm_label": "cache_healing_test.dart",
-      "source_file": "test/cache_healing_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "test_cache_healing_test_getapplicationdocumentspath",
-      "label": "getApplicationDocumentsPath",
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "cache_healing_test.dart",
-      "file_type": "code",
-      "norm_label": "getapplicationdocumentspath",
-      "source_file": "test/cache_healing_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "test_cache_healing_test_gettemporarypath",
-      "label": "getTemporaryPath",
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "cache_healing_test.dart",
-      "file_type": "code",
-      "norm_label": "gettemporarypath",
-      "source_file": "test/cache_healing_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "test_cache_healing_test_main",
-      "label": "main",
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "cache_healing_test.dart",
-      "file_type": "code",
-      "norm_label": "main",
-      "source_file": "test/cache_healing_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "test_cache_healing_test_tempdir",
-      "label": "tempDir",
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "cache_healing_test.dart",
-      "file_type": "code",
-      "norm_label": "tempdir",
-      "source_file": "test/cache_healing_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "package_word_down_services_progress_service_dart",
-      "label": "package:word_down/services/progress_service.dart",
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "sync_merge_test.dart",
-      "file_type": "code",
-      "norm_label": "package:word_down/services/progress_service.dart",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "test_sync_merge_test",
-      "label": "sync_merge_test.dart",
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "sync_merge_test.dart",
-      "file_type": "code",
-      "norm_label": "sync_merge_test.dart",
-      "source_file": "test/sync_merge_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "test_sync_merge_test_getapplicationdocumentspath",
-      "label": "getApplicationDocumentsPath",
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "sync_merge_test.dart",
-      "file_type": "code",
-      "norm_label": "getapplicationdocumentspath",
-      "source_file": "test/sync_merge_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "test_sync_merge_test_getapplicationsupportpath",
-      "label": "getApplicationSupportPath",
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "sync_merge_test.dart",
-      "file_type": "code",
-      "norm_label": "getapplicationsupportpath",
-      "source_file": "test/sync_merge_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "test_sync_merge_test_gettemporarypath",
-      "label": "getTemporaryPath",
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "sync_merge_test.dart",
-      "file_type": "code",
-      "norm_label": "gettemporarypath",
-      "source_file": "test/sync_merge_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "test_sync_merge_test_main",
-      "label": "main",
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "sync_merge_test.dart",
-      "file_type": "code",
-      "norm_label": "main",
-      "source_file": "test/sync_merge_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "test_sync_merge_test_tempdir",
-      "label": "tempDir",
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "sync_merge_test.dart",
-      "file_type": "code",
-      "norm_label": "tempdir",
-      "source_file": "test/sync_merge_test.dart",
       "source_location": null
     },
     {
@@ -8258,28 +8346,6 @@
       "source_location": null
     },
     {
-      "id": "package_flutter_test_flutter_test_dart",
-      "label": "package:flutter_test/flutter_test.dart",
-      "_origin": "ast",
-      "community": 35,
-      "community_name": "package:flutter/material.dart",
-      "file_type": "code",
-      "norm_label": "package:flutter_test/flutter_test.dart",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "package_word_down_main_dart",
-      "label": "package:word_down/main.dart",
-      "_origin": "ast",
-      "community": 35,
-      "community_name": "package:flutter/material.dart",
-      "file_type": "code",
-      "norm_label": "package:word_down/main.dart",
-      "source_file": null,
-      "source_location": null
-    },
-    {
       "id": "package_word_down_models_word_dart",
       "label": "package:word_down/models/word.dart",
       "_origin": "ast",
@@ -8321,28 +8387,6 @@
       "file_type": "code",
       "norm_label": "main",
       "source_file": "test/subtitle_highlight_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "test_widget_test",
-      "label": "widget_test.dart",
-      "_origin": "ast",
-      "community": 35,
-      "community_name": "package:flutter/material.dart",
-      "file_type": "code",
-      "norm_label": "widget_test.dart",
-      "source_file": "test/widget_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "test_widget_test_main",
-      "label": "main",
-      "_origin": "ast",
-      "community": 35,
-      "community_name": "package:flutter/material.dart",
-      "file_type": "code",
-      "norm_label": "main",
-      "source_file": "test/widget_test.dart",
       "source_location": null
     },
     {
@@ -8441,28 +8485,6 @@
       "community_name": "sync_status_screen.dart",
       "file_type": "code",
       "norm_label": "_sync",
-      "source_file": "lib/screens/sync_status_screen.dart",
-      "source_location": null
-    },
-    {
-      "id": "lib_screens_sync_status_screen_syncstatusscreen",
-      "label": "SyncStatusScreen",
-      "_origin": "ast",
-      "community": 36,
-      "community_name": "sync_status_screen.dart",
-      "file_type": "code",
-      "norm_label": "syncstatusscreen",
-      "source_file": "lib/screens/sync_status_screen.dart",
-      "source_location": null
-    },
-    {
-      "id": "lib_screens_sync_status_screen_syncstatusscreenstate",
-      "label": "_SyncStatusScreenState",
-      "_origin": "ast",
-      "community": 36,
-      "community_name": "sync_status_screen.dart",
-      "file_type": "code",
-      "norm_label": "_syncstatusscreenstate",
       "source_file": "lib/screens/sync_status_screen.dart",
       "source_location": null
     },
@@ -8581,50 +8603,6 @@
       "norm_label": "wordup database & media sync tracking",
       "source_file": "docs/STEALTH_SYNC_TRACKING.md",
       "source_location": "L1"
-    },
-    {
-      "id": "pathproviderplatform",
-      "label": "PathProviderPlatform",
-      "_origin": "ast",
-      "community": 38,
-      "community_name": "PathProviderPlatform",
-      "file_type": "code",
-      "norm_label": "pathproviderplatform",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "test_cache_healing_test_fakepathproviderplatform",
-      "label": "FakePathProviderPlatform",
-      "_origin": "ast",
-      "community": 38,
-      "community_name": "PathProviderPlatform",
-      "file_type": "code",
-      "norm_label": "fakepathproviderplatform",
-      "source_file": "test/cache_healing_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "test_cache_manager_test_fakepathproviderplatform",
-      "label": "FakePathProviderPlatform",
-      "_origin": "ast",
-      "community": 38,
-      "community_name": "PathProviderPlatform",
-      "file_type": "code",
-      "norm_label": "fakepathproviderplatform",
-      "source_file": "test/cache_manager_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "test_sync_merge_test_fakepathproviderplatform",
-      "label": "FakePathProviderPlatform",
-      "_origin": "ast",
-      "community": 38,
-      "community_name": "PathProviderPlatform",
-      "file_type": "code",
-      "norm_label": "fakepathproviderplatform",
-      "source_file": "test/sync_merge_test.dart",
-      "source_location": null
     },
     {
       "id": "lib_services_firebase_service",
@@ -9657,25 +9635,69 @@
       "source_location": "L129"
     },
     {
-      "id": "lib_main_splashloadingscreen",
-      "label": "SplashLoadingScreen",
+      "id": "lib_screens_home_screen_homescreen",
+      "label": "HomeScreen",
       "_origin": "ast",
       "community": 47,
       "community_name": "State",
       "file_type": "code",
-      "norm_label": "splashloadingscreen",
-      "source_file": "lib/main.dart",
+      "norm_label": "homescreen",
+      "source_file": "lib/screens/home_screen.dart",
       "source_location": null
     },
     {
-      "id": "lib_main_splashloadingscreenstate",
-      "label": "_SplashLoadingScreenState",
+      "id": "lib_screens_home_screen_homescreenstate",
+      "label": "_HomeScreenState",
       "_origin": "ast",
       "community": 47,
       "community_name": "State",
       "file_type": "code",
-      "norm_label": "_splashloadingscreenstate",
-      "source_file": "lib/main.dart",
+      "norm_label": "_homescreenstate",
+      "source_file": "lib/screens/home_screen.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_screens_review_screen_reviewscreen",
+      "label": "ReviewScreen",
+      "_origin": "ast",
+      "community": 47,
+      "community_name": "State",
+      "file_type": "code",
+      "norm_label": "reviewscreen",
+      "source_file": "lib/screens/review_screen.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_screens_review_screen_reviewscreenstate",
+      "label": "_ReviewScreenState",
+      "_origin": "ast",
+      "community": 47,
+      "community_name": "State",
+      "file_type": "code",
+      "norm_label": "_reviewscreenstate",
+      "source_file": "lib/screens/review_screen.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_screens_sync_status_screen_syncstatusscreen",
+      "label": "SyncStatusScreen",
+      "_origin": "ast",
+      "community": 47,
+      "community_name": "State",
+      "file_type": "code",
+      "norm_label": "syncstatusscreen",
+      "source_file": "lib/screens/sync_status_screen.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_screens_sync_status_screen_syncstatusscreenstate",
+      "label": "_SyncStatusScreenState",
+      "_origin": "ast",
+      "community": 47,
+      "community_name": "State",
+      "file_type": "code",
+      "norm_label": "_syncstatusscreenstate",
+      "source_file": "lib/screens/sync_status_screen.dart",
       "source_location": null
     },
     {
@@ -10251,17 +10273,6 @@
       "source_location": "L1"
     },
     {
-      "id": "audioplayer",
-      "label": "AudioPlayer",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "review_screen.dart",
-      "file_type": "code",
-      "norm_label": "audioplayer",
-      "source_file": null,
-      "source_location": null
-    },
-    {
       "id": "lib_screens_review_screen",
       "label": "review_screen.dart",
       "_origin": "ast",
@@ -10335,6 +10346,17 @@
       "community_name": "review_screen.dart",
       "file_type": "code",
       "norm_label": "_buildantonymquestion",
+      "source_file": "lib/screens/review_screen.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_screens_review_screen_buildcardview",
+      "label": "_buildCardView",
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "review_screen.dart",
+      "file_type": "code",
+      "norm_label": "_buildcardview",
       "source_file": "lib/screens/review_screen.dart",
       "source_location": null
     },
@@ -10735,28 +10757,6 @@
       "source_location": null
     },
     {
-      "id": "lib_screens_review_screen_reviewscreen",
-      "label": "ReviewScreen",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "review_screen.dart",
-      "file_type": "code",
-      "norm_label": "reviewscreen",
-      "source_file": "lib/screens/review_screen.dart",
-      "source_location": null
-    },
-    {
-      "id": "lib_screens_review_screen_reviewscreenstate",
-      "label": "_ReviewScreenState",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "review_screen.dart",
-      "file_type": "code",
-      "norm_label": "_reviewscreenstate",
-      "source_file": "lib/screens/review_screen.dart",
-      "source_location": null
-    },
-    {
       "id": "lib_screens_review_screen_reviewservice",
       "label": "_reviewService",
       "_origin": "ast",
@@ -10823,6 +10823,28 @@
       "source_location": null
     },
     {
+      "id": "lib_screens_review_screen_unlocktransitionafterdelay",
+      "label": "_unlockTransitionAfterDelay",
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "review_screen.dart",
+      "file_type": "code",
+      "norm_label": "_unlocktransitionafterdelay",
+      "source_file": "lib/screens/review_screen.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_screens_review_screen_warmupupcoming",
+      "label": "_warmUpUpcoming",
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "review_screen.dart",
+      "file_type": "code",
+      "norm_label": "_warmupupcoming",
+      "source_file": "lib/screens/review_screen.dart",
+      "source_location": null
+    },
+    {
       "id": "lib_screens_review_screen_wascorrect",
       "label": "_wasCorrect",
       "_origin": "ast",
@@ -10831,6 +10853,17 @@
       "file_type": "code",
       "norm_label": "_wascorrect",
       "source_file": "lib/screens/review_screen.dart",
+      "source_location": null
+    },
+    {
+      "id": "offset",
+      "label": "Offset",
+      "_origin": "ast",
+      "community": 5,
+      "community_name": "review_screen.dart",
+      "file_type": "code",
+      "norm_label": "offset",
+      "source_file": null,
       "source_location": null
     },
     {
@@ -13253,6 +13286,17 @@
       "community_name": "edge_tts_service.dart",
       "file_type": "code",
       "norm_label": "uint8list",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "audioplayer",
+      "label": "AudioPlayer",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "learning_session_screen.dart",
+      "file_type": "code",
+      "norm_label": "audioplayer",
       "source_file": null,
       "source_location": null
     },
@@ -16243,6 +16287,18 @@
     {
       "source": "lib_screens_review_screen",
       "target": "color",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "type_lookup",
+      "source_file": "lib/screens/review_screen.dart",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lib_screens_review_screen",
+      "target": "offset",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -21506,6 +21562,17 @@
     },
     {
       "source": "lib_screens_review_screen",
+      "target": "lib_screens_review_screen_buildcardview",
+      "relation": "defines",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/screens/review_screen.dart",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lib_screens_review_screen",
       "target": "lib_screens_review_screen_buildcomparequestion",
       "relation": "defines",
       "_origin": "ast",
@@ -21991,6 +22058,28 @@
     {
       "source": "lib_screens_review_screen",
       "target": "lib_screens_review_screen_submitanswer",
+      "relation": "defines",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/screens/review_screen.dart",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lib_screens_review_screen",
+      "target": "lib_screens_review_screen_unlocktransitionafterdelay",
+      "relation": "defines",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/screens/review_screen.dart",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "lib_screens_review_screen",
+      "target": "lib_screens_review_screen_warmupupcoming",
       "relation": "defines",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -31457,5 +31546,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "44997dc8e8dd4370a5e66b152a172d823b43890c"
+  "built_at_commit": "5c97e2d232f67feba67b777547a5d6be5d10defd"
 }

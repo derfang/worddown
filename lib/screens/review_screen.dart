@@ -62,13 +62,22 @@ class _ReviewScreenState extends State<ReviewScreen> {
     if (cachedFirst != null) {
       _applyQuestion(cachedFirst);
       _isLoading = false;
-      // Proactively pre-make the 2 upcoming questions
-      for (int i = 1; i <= 2 && i < _dueWords.length; i++) {
-        _reviewService.getOrPrepareQuestion(i, context: context);
-      }
+      _warmUpUpcoming(0);
     } else {
       _isLoading = true;
       _loadNextWord();
+    }
+  }
+
+  void _warmUpUpcoming(int currentIndex) {
+    for (int offset = 1; offset <= 2; offset++) {
+      final nextIdx = currentIndex + offset;
+      if (nextIdx < _dueWords.length) {
+        _reviewService.getOrPrepareQuestion(
+          nextIdx,
+          context: context,
+        );
+      }
     }
   }
 
@@ -114,7 +123,6 @@ class _ReviewScreenState extends State<ReviewScreen> {
       return;
     }
 
-    // 1. Prioritize and await the current question first
     final prepared = await _reviewService.getOrPrepareQuestion(
       _currentIndex,
       context: context,
@@ -140,16 +148,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
       _isTransitioning = false;
     });
 
-    // 2. Lazily warm up the next 2 upcoming cards in the background
-    for (int offset = 1; offset <= 2; offset++) {
-      final nextIdx = _currentIndex + offset;
-      if (nextIdx < _dueWords.length) {
-        _reviewService.getOrPrepareQuestion(
-          nextIdx,
-          context: context,
-        );
-      }
-    }
+    _warmUpUpcoming(_currentIndex);
   }
 
   void _shuffleQuestionType() {
@@ -413,20 +412,71 @@ class _ReviewScreenState extends State<ReviewScreen> {
     }
   }
 
-  void _proceedToNext() {
+  Future<void> _proceedToNext() async {
     if (_isTransitioning) return;
     _isTransitioning = true;
     _stopAllAudio();
     _reviewService.deleteExampleAudio(_currentIndex);
+
+    final nextIndex = _currentIndex + 1;
+    if (nextIndex >= _dueWords.length) {
+      setState(() {
+        _currentIndex = nextIndex;
+        _isTransitioning = false;
+        _currentDictWord = null;
+      });
+      return;
+    }
+
+    // Check if next question is already preloaded/cached in memory
+    final cached = _reviewService.getCachedQuestion(nextIndex);
+    if (cached != null) {
+      setState(() {
+        _currentIndex = nextIndex;
+        _applyQuestion(cached);
+      });
+      _unlockTransitionAfterDelay();
+      _warmUpUpcoming(nextIndex);
+      return;
+    }
+
+    // If still resolving, trigger state rebuild so button shows subtle loading state
+    setState(() {});
+
+    final prepared = await _reviewService.getOrPrepareQuestion(
+      nextIndex,
+      context: context,
+    );
+
+    if (!mounted) {
+      _isTransitioning = false;
+      return;
+    }
+
+    if (prepared == null) {
+      print(
+        '⏩ [ReviewScreen] Skipping word at index $nextIndex (cloud data failed). Advancing to next word.',
+      );
+      _currentIndex = nextIndex;
+      _isTransitioning = false;
+      _proceedToNext();
+      return;
+    }
+
     setState(() {
-      _isLoading = true;
-      _showWordDetails = false;
-      _currentIndex++;
+      _currentIndex = nextIndex;
+      _applyQuestion(prepared);
     });
-    // Brief transition delay to provide clean visual feedback
-    Future.delayed(const Duration(milliseconds: 120), () {
+    _unlockTransitionAfterDelay();
+    _warmUpUpcoming(nextIndex);
+  }
+
+  void _unlockTransitionAfterDelay() {
+    Future.delayed(const Duration(milliseconds: 320), () {
       if (mounted) {
-        _loadNextWord();
+        setState(() {
+          _isTransitioning = false;
+        });
       }
     });
   }
@@ -657,41 +707,99 @@ class _ReviewScreenState extends State<ReviewScreen> {
               ),
               Expanded(
                 child: AnimatedSwitcher(
-                  duration: Duration(milliseconds: 300),
+                  duration: const Duration(milliseconds: 280),
+                  switchInCurve: Curves.fastOutSlowIn,
+                  switchOutCurve: Curves.fastOutSlowIn,
+                  layoutBuilder:
+                      (Widget? currentChild, List<Widget> previousChildren) {
+                    return Stack(
+                      alignment: Alignment.topCenter,
+                      children: <Widget>[
+                        ...previousChildren,
+                        if (currentChild != null) currentChild,
+                      ],
+                    );
+                  },
                   transitionBuilder:
                       (Widget child, Animation<double> animation) {
-                        return FadeTransition(opacity: animation, child: child);
-                      },
-                  child: _showWordDetails
-                      ? _buildWordDetailsOverlay(nextStepText)
-                      : _buildQuestionArea(),
+                    final inSlide = Tween<Offset>(
+                      begin: const Offset(0.35, 0.0),
+                      end: Offset.zero,
+                    ).animate(CurvedAnimation(
+                      parent: animation,
+                      curve: Curves.fastOutSlowIn,
+                    ));
+                    final outSlide = Tween<Offset>(
+                      begin: const Offset(-0.35, 0.0),
+                      end: Offset.zero,
+                    ).animate(CurvedAnimation(
+                      parent: animation,
+                      curve: Curves.fastOutSlowIn,
+                    ));
+                    final isCurrent =
+                        child.key == ValueKey<int>(_currentIndex);
+                    return SlideTransition(
+                      position: isCurrent ? inSlide : outSlide,
+                      child: FadeTransition(
+                        opacity: CurvedAnimation(
+                          parent: animation,
+                          curve: Curves.easeInOut,
+                        ),
+                        child: child,
+                      ),
+                    );
+                  },
+                  child: KeyedSubtree(
+                    key: ValueKey<int>(_currentIndex),
+                    child: _buildCardView(stepText, nextStepText),
+                  ),
                 ),
               ),
-              // Footer with progress info
-              if (!_showWordDetails) ...[
-                SizedBox(height: 16),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      stepText,
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Text(
-                      nextStepText,
-                      style: TextStyle(color: Colors.white54, fontSize: 16),
-                    ),
-                  ],
-                ),
-              ],
             ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildCardView(String stepText, String nextStepText) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 250),
+            transitionBuilder:
+                (Widget child, Animation<double> animation) {
+              return FadeTransition(opacity: animation, child: child);
+            },
+            child: _showWordDetails
+                ? _buildWordDetailsOverlay(nextStepText)
+                : _buildQuestionArea(),
+          ),
+        ),
+        // Footer with progress info
+        if (!_showWordDetails) ...[
+          const SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                stepText,
+                style: const TextStyle(
+                  color: Colors.white70,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Text(
+                nextStepText,
+                style: const TextStyle(color: Colors.white54, fontSize: 16),
+              ),
+            ],
+          ),
+        ],
+      ],
     );
   }
 
@@ -1578,12 +1686,26 @@ class _ReviewScreenState extends State<ReviewScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          if (isMastered) ...[
+                          if (_isTransitioning) ...[
+                            SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2.5,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  isMastered ? Colors.black87 : Colors.white,
+                                ),
+                              ),
+                            ),
+                            SizedBox(width: 10),
+                          ] else if (isMastered) ...[
                             Icon(Icons.emoji_events, color: Colors.black87),
                             SizedBox(width: 8),
                           ],
                           Text(
-                            isMastered
+                            _isTransitioning
+                                ? 'Next...'
+                                : isMastered
                                 ? 'MASTERED!'
                                 : nextStepText == 'Next: Mastered!'
                                 ? 'Move to Mastered!'
@@ -1594,7 +1716,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                               color: isMastered ? Colors.black87 : Colors.white,
                             ),
                           ),
-                          if (isMastered) ...[
+                          if (!_isTransitioning && isMastered) ...[
                             SizedBox(width: 8),
                             Icon(Icons.emoji_events, color: Colors.black87),
                           ],
