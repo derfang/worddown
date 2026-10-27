@@ -320,6 +320,10 @@ class _LearningSessionScreenState extends State<LearningSessionScreen> {
           activeQuestion!.exampleAudioPath!.isNotEmpty) {
         return activeQuestion.exampleAudioPath;
       }
+      if (activeQuestion?.exampleAudioFuture != null) {
+        final res = await activeQuestion!.exampleAudioFuture;
+        if (res != null && res.isNotEmpty) return res;
+      }
       try {
         String example = _getCurrentExample();
         if (example.isEmpty && _currentWordData == null) {

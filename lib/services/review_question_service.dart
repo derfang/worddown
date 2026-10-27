@@ -35,7 +35,8 @@ class PreparedReviewQuestion {
   int currentVariantIndex;
   final String? displayImageUrl;
   final String? wordAudioPath;
-  final String? exampleAudioPath;
+  String? exampleAudioPath;
+  Future<String?>? exampleAudioFuture;
   final String? exampleText;
 
   PreparedReviewQuestion({
@@ -46,6 +47,7 @@ class PreparedReviewQuestion {
     required this.displayImageUrl,
     this.wordAudioPath,
     this.exampleAudioPath,
+    this.exampleAudioFuture,
     this.exampleText,
   });
 
@@ -91,10 +93,10 @@ class ReviewQuestionService {
       _completedQuestions.clear();
     }
 
-    // Prioritize question 0 first, then lazily warm up the 2 upcoming questions
+    // Prioritize question 0 first, then lazily warm up the 3 upcoming questions
     if (_currentSessionQueue.isNotEmpty) {
       getOrPrepareQuestion(0, context: context).then((_) {
-        for (int i = 1; i <= 2 && i < _currentSessionQueue.length; i++) {
+        for (int i = 1; i <= 3 && i < _currentSessionQueue.length; i++) {
           getOrPrepareQuestion(i, context: context);
         }
       });
@@ -131,15 +133,27 @@ class ReviewQuestionService {
 
   void deleteExampleAudio(int index) {
     final q = _completedQuestions[index];
-    if (q != null && q.exampleAudioPath != null) {
-      _deleteAudioFile(q.exampleAudioPath);
+    if (q != null) {
+      if (q.exampleAudioPath != null) {
+        _deleteAudioFile(q.exampleAudioPath);
+      } else if (q.exampleAudioFuture != null) {
+        q.exampleAudioFuture!.then((path) {
+          if (path != null) _deleteAudioFile(path);
+        }).catchError((_) => null);
+      }
     }
   }
 
   void deleteExampleAudioForWord(int wordId) {
     final q = _completedQuestionsByWord[wordId];
-    if (q != null && q.exampleAudioPath != null) {
-      _deleteAudioFile(q.exampleAudioPath);
+    if (q != null) {
+      if (q.exampleAudioPath != null) {
+        _deleteAudioFile(q.exampleAudioPath);
+      } else if (q.exampleAudioFuture != null) {
+        q.exampleAudioFuture!.then((path) {
+          if (path != null) _deleteAudioFile(path);
+        }).catchError((_) => null);
+      }
     }
   }
 
@@ -308,7 +322,6 @@ class ReviewQuestionService {
     } catch (_) {}
 
     String? exampleText;
-    String? exampleAudioPath;
     if (wordData != null) {
       final sensesWithEx = wordData.senses
           .where((s) => s.ex.trim().isNotEmpty)
@@ -316,15 +329,6 @@ class ReviewQuestionService {
       if (sensesWithEx.isNotEmpty) {
         sensesWithEx.shuffle();
         exampleText = sensesWithEx.first.ex.trim();
-      }
-      if (exampleText != null && exampleText.isNotEmpty) {
-        final sentenceText = 'For example, $exampleText';
-        try {
-          exampleAudioPath = await WordupApi.getSentenceAudioPath(
-            sentenceText,
-            isUk: false,
-          );
-        } catch (_) {}
       }
     }
 
@@ -372,9 +376,27 @@ class ReviewQuestionService {
       currentVariantIndex: 0,
       displayImageUrl: displayImageUrl,
       wordAudioPath: wordAudioPath,
-      exampleAudioPath: exampleAudioPath,
+      exampleAudioPath: null,
       exampleText: exampleText,
     );
+
+    // Asynchronously kick off Edge TTS sentence audio synthesis without blocking question readiness
+    if (exampleText != null && exampleText.isNotEmpty) {
+      final sentenceText = 'For example, $exampleText';
+      prepared.exampleAudioFuture = () async {
+        try {
+          final path = await WordupApi.getSentenceAudioPath(
+            sentenceText,
+            isUk: false,
+          );
+          prepared.exampleAudioPath = path;
+          return path;
+        } catch (_) {
+          return null;
+        }
+      }();
+    }
+
     if (index != null) {
       _completedQuestions[index] = prepared;
     }

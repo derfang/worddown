@@ -70,7 +70,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
   }
 
   void _warmUpUpcoming(int currentIndex) {
-    for (int offset = 1; offset <= 2; offset++) {
+    for (int offset = 1; offset <= 3; offset++) {
       final nextIdx = currentIndex + offset;
       if (nextIdx < _dueWords.length) {
         _reviewService.getOrPrepareQuestion(
@@ -272,6 +272,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
       if (activeQuestion?.exampleAudioPath != null &&
           activeQuestion!.exampleAudioPath!.isNotEmpty) {
         return activeQuestion.exampleAudioPath;
+      }
+      if (activeQuestion?.exampleAudioFuture != null) {
+        final res = await activeQuestion!.exampleAudioFuture;
+        if (res != null && res.isNotEmpty) return res;
       }
       try {
         String example = _getCurrentExample();

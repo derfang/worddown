@@ -180,9 +180,9 @@
     "semantic_hash": ""
   },
   "lib/screens/learning_session_screen.dart": {
-    "mtime": 1792008613.6770432,
-    "seen": 1792008979.4397678,
-    "ast_hash": "4e84adceb234e9e7c85aee2e98a58907",
+    "mtime": 1793126605.5917926,
+    "seen": 1793126909.5649612,
+    "ast_hash": "8f10eac05b272a9413e3c3813edf8478",
     "semantic_hash": ""
   },
   "lib/screens/login_screen.dart": {
@@ -192,9 +192,9 @@
     "semantic_hash": ""
   },
   "lib/screens/review_screen.dart": {
-    "mtime": 1792441620.3916242,
-    "seen": 1792441647.1599853,
-    "ast_hash": "04b141443ec4a71fab79ac893dfc583e",
+    "mtime": 1793126592.7469795,
+    "seen": 1793126909.5649612,
+    "ast_hash": "8f45d24bbe82da5cd6cf328cb20dfe95",
     "semantic_hash": ""
   },
   "lib/screens/settings_screen.dart": {
@@ -528,9 +528,9 @@
     "semantic_hash": ""
   },
   "pubspec.yaml": {
-    "mtime": 1792343285.6205232,
-    "seen": 1792441647.1599853,
-    "ast_hash": "4af5e260b8260fb6bb9f3bad8be0d42f",
+    "mtime": 1792441660.2972999,
+    "seen": 1793126909.5649612,
+    "ast_hash": "c027543f0df4bd7a6d6bfc6d34d8c6cf",
     "semantic_hash": ""
   },
   "review_words.txt": {
@@ -960,9 +960,9 @@
     "semantic_hash": ""
   },
   "lib/services/review_question_service.dart": {
-    "mtime": 1792339749.8717115,
-    "seen": 1792339888.882561,
-    "ast_hash": "e796d0fe418c012440b3cdafcc68bf78",
+    "mtime": 1793126796.8495753,
+    "seen": 1793126909.5649612,
+    "ast_hash": "49b64bf0ca37ee52a49a7f3258d67d09",
     "semantic_hash": ""
   },
   ".agents/rules/release-builds.md": {
