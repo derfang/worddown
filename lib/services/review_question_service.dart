@@ -63,14 +63,43 @@ class ReviewQuestionService {
   List<WordProgress> _currentSessionQueue = [];
   final Map<int, Future<PreparedReviewQuestion?>> _preparedQuestions = {};
   final Map<int, PreparedReviewQuestion> _completedQuestions = {};
+  bool _isSessionActive = false;
 
+  bool get isSessionActive => _isSessionActive;
   List<WordProgress> get currentSessionQueue => _currentSessionQueue;
 
   PreparedReviewQuestion? getCachedQuestion(int index) =>
       _completedQuestions[index];
 
+  /// Starts an active review session and locks the queue so background events
+  /// (such as Firestore sync or progress updates) cannot mutate or shrink it.
+  void startReviewSession({BuildContext? context}) {
+    _isSessionActive = false;
+    prepareReviewSession(context: context, force: true);
+    _isSessionActive = true;
+  }
+
+  /// Ends the active review session and cleans up temporary audio files and cached questions.
+  void endReviewSession() {
+    _isSessionActive = false;
+    for (final q in _completedQuestions.values) {
+      if (q.exampleAudioPath != null) {
+        _deleteAudioFile(q.exampleAudioPath);
+      } else if (q.exampleAudioFuture != null) {
+        q.exampleAudioFuture!.then((path) {
+          if (path != null) _deleteAudioFile(path);
+        }).catchError((_) => null);
+      }
+    }
+    _currentSessionQueue.clear();
+    _preparedQuestions.clear();
+    _completedQuestions.clear();
+  }
+
   /// Starts or maintains a deterministic review queue and pre-makes questions
-  void prepareReviewSession({BuildContext? context}) {
+  void prepareReviewSession({BuildContext? context, bool force = false}) {
+    if (_isSessionActive && !force) return;
+
     final progress = ProgressService();
     final due = progress.dueWords;
     if (due.isEmpty) {

@@ -48,14 +48,15 @@ class _ReviewScreenState extends State<ReviewScreen> {
   @override
   void dispose() {
     _reviewService.deleteExampleAudio(_currentIndex);
+    _reviewService.endReviewSession();
     _stopAllAudio();
     _audioPlayer.dispose();
     super.dispose();
   }
 
   void _initReviewSession() {
-    _reviewService.prepareReviewSession(context: context);
-    _dueWords = _reviewService.currentSessionQueue;
+    _reviewService.startReviewSession(context: context);
+    _dueWords = List<WordProgress>.from(_reviewService.currentSessionQueue);
     _currentIndex = 0;
 
     final cachedFirst = _reviewService.getCachedQuestion(0);
@@ -427,6 +428,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
       setState(() {
         _currentIndex = nextIndex;
         _isTransitioning = false;
+        _showWordDetails = false;
         _currentDictWord = null;
       });
       return;
@@ -614,7 +616,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
   }
 
   Widget _buildContent() {
-    if (_currentIndex >= _dueWords.length) {
+    if (_currentIndex >= _dueWords.length && !_showWordDetails) {
       return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -690,7 +692,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               LinearProgressIndicator(
-                value: _currentIndex / _dueWords.length,
+                value: _dueWords.isEmpty
+                    ? 0.0
+                    : (_currentIndex / _dueWords.length).clamp(0.0, 1.0),
                 backgroundColor: Colors.white24,
                 valueColor: AlwaysStoppedAnimation<Color>(
                   Theme.of(context).primaryColor,

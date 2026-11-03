@@ -1,16 +1,16 @@
-# Graph Report - worddown  (2026-10-27)
+# Graph Report - worddown  (2026-11-04)
 
 ## Corpus Check
-- 102 files · ~149,053 words
+- 103 files · ~149,401 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1267 nodes · 1553 edges · 59 communities (46 shown, 9 thin omitted)
+- 1278 nodes · 1570 edges · 65 communities (52 shown, 9 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f20e01a2`
+- Built from commit: `57d8f33a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -40,14 +40,20 @@
 - android-deployment.md
 - encryption_service.dart
 - server.js
-- package:flutter/material.dart
+- cache_healing_test.dart
+- cache_manager_test.dart
 - media_cache_service.dart
 - @visibleForTesting
 - cached_media_image.dart
-- dart:convert
+- dart:io
+- sync_merge_test.dart
 - translation_service.dart
+- review_session_queue_test.dart
 - login_screen.dart
+- package:flutter/material.dart
+- PathProviderPlatform
 - WordUp Database & Media Sync Tracking
+- package:flutter_test/flutter_test.dart
 - 3. Singleton Services Layer (`lib/services/`)
 - State
 - review_question_service.dart
@@ -98,7 +104,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (59 total, 9 thin omitted)
+## Communities (65 total, 9 thin omitted)
 
 ### Community 0 - "Win32Window"
 Cohesion: 0.05
@@ -122,11 +128,11 @@ Nodes (66): DateTime, DateTime? get, addKnownWordFromCloud, addPreferredImageFro
 
 ### Community 5 - "review_screen.dart"
 Cohesion: 0.04
-Nodes (54): AudioPlayer, _activePreparedQuestion, _applyQuestion, _audioPlayer, _audioSequenceId, build, _buildAntonymQuestion, _buildCardView (+46 more)
+Nodes (56): AudioPlayer, _activePreparedQuestion, _applyQuestion, _audioPlayer, _audioSequenceId, build, _buildAntonymQuestion, _buildCardView (+48 more)
 
 ### Community 6 - "sync_service.dart"
-Cohesion: 0.06
-Nodes (35): bool get, dart:async, FirebaseFirestore, _auth, FirebaseService, _firestore, getWordProgress, signInAnonymously (+27 more)
+Cohesion: 0.08
+Nodes (25): bool get, dart:async, FirebaseFirestore, addLog, _firestore, flushPendingSync, forceSyncDown, forceSyncUp (+17 more)
 
 ### Community 7 - "word.dart"
 Cohesion: 0.04
@@ -169,8 +175,8 @@ Cohesion: 0.24
 Nodes (9): _In_, _In_opt_, vector, wWinMain(), string, wchar_t, CreateAndAttachConsole(), GetCommandLineArguments() (+1 more)
 
 ### Community 17 - "main.dart"
-Cohesion: 0.10
-Nodes (21): AppLifecycleListener, dart:ui, firebase_options.dart, build, createState, dispose, _errorMessage, _initializeApp (+13 more)
+Cohesion: 0.07
+Nodes (30): AppLifecycleListener, dart:ui, firebase_options.dart, build, createState, dispose, _errorMessage, _initializeApp (+22 more)
 
 ### Community 18 - "settings_screen.dart"
 Cohesion: 0.04
@@ -186,7 +192,7 @@ Nodes (10): background_color, description, display, icons, name, orientation, pr
 
 ### Community 21 - "highlight_text.dart"
 Cohesion: 0.06
-Nodes (36): int?, build, buildSpans, candidates, _computeSpans, _computeTokens, createState, didUpdateWidget (+28 more)
+Nodes (34): int?, build, buildSpans, candidates, _computeSpans, _computeTokens, createState, didUpdateWidget (+26 more)
 
 ### Community 23 - "encryption_service.dart"
 Cohesion: 0.12
@@ -196,9 +202,13 @@ Nodes (15): clearLocalStorage, decryptBytes, decryptFile, decryptString, Encrypt
 Cohesion: 0.22
 Nodes (8): app, cors, db, dbPath, express, path, sqlite3, zlib
 
-### Community 25 - "package:flutter/material.dart"
-Cohesion: 0.07
-Nodes (31): dart:io, Directory, package:flutter/material.dart, package:flutter_test/flutter_test.dart, package:path_provider_platform_interface/path_provider_platform_interface.dart, package:word_down/main.dart, package:word_down/models/word.dart, package:word_down/services/cache_manager_service.dart (+23 more)
+### Community 25 - "cache_healing_test.dart"
+Cohesion: 0.25
+Nodes (7): Directory, package:word_down/services/media_cache_service.dart, package:word_down/services/wordup_api.dart, getApplicationDocumentsPath, getTemporaryPath, main, tempDir
+
+### Community 26 - "cache_manager_test.dart"
+Cohesion: 0.29
+Nodes (6): package:path_provider_platform_interface/path_provider_platform_interface.dart, package:word_down/services/cache_manager_service.dart, getApplicationDocumentsPath, getTemporaryPath, main, tempDir
 
 ### Community 27 - "media_cache_service.dart"
 Cohesion: 0.12
@@ -209,24 +219,44 @@ Cohesion: 0.67
 Nodes (3): @visibleForTesting, resetAppDocsPathForTesting, resetForTesting
 
 ### Community 29 - "cached_media_image.dart"
-Cohesion: 0.12
-Nodes (17): BoxFit?, double?, File?, build, CachedMediaImage, _CachedMediaImageState, _checkLocalCache, createState (+9 more)
+Cohesion: 0.11
+Nodes (18): BoxFit?, double?, File?, build, CachedMediaImage, _CachedMediaImageState, _checkLocalCache, createState (+10 more)
 
-### Community 30 - "dart:convert"
-Cohesion: 0.50
-Nodes (3): main, dart:convert, dart:typed_data
+### Community 30 - "dart:io"
+Cohesion: 0.40
+Nodes (4): main, dart:convert, dart:io, dart:typed_data
+
+### Community 31 - "sync_merge_test.dart"
+Cohesion: 0.29
+Nodes (6): package:word_down/services/progress_service.dart, getApplicationDocumentsPath, getApplicationSupportPath, getTemporaryPath, main, tempDir
 
 ### Community 32 - "translation_service.dart"
 Cohesion: 0.17
 Nodes (11): _ensurePrefs, _instance, _memoryCache, _prefs, translate, TranslationService, Map, package:http/http.dart (+3 more)
 
+### Community 33 - "review_session_queue_test.dart"
+Cohesion: 0.29
+Nodes (6): package:word_down/services/review_question_service.dart, getApplicationDocumentsPath, getApplicationSupportPath, getTemporaryPath, main, tempDir
+
 ### Community 34 - "login_screen.dart"
 Cohesion: 0.12
 Nodes (16): FirebaseAuth, _auth, build, createState, _emailController, _errorMessage, _formatCleanError, initState (+8 more)
 
+### Community 35 - "package:flutter/material.dart"
+Cohesion: 0.40
+Nodes (4): package:flutter/material.dart, package:word_down/models/word.dart, package:word_down/widgets/highlight_text.dart, main
+
+### Community 36 - "PathProviderPlatform"
+Cohesion: 0.40
+Nodes (5): PathProviderPlatform, FakePathProviderPlatform, FakePathProviderPlatform, FakePathProviderPlatform, FakePathProviderPlatform
+
 ### Community 37 - "WordUp Database & Media Sync Tracking"
 Cohesion: 0.33
 Nodes (5): 1. Overview & Architecture, 2. Current Progress Snapshot, 3. How to Check Progress Remotely, Pipeline Stages per Run, WordUp Database & Media Sync Tracking
+
+### Community 38 - "package:flutter_test/flutter_test.dart"
+Cohesion: 0.50
+Nodes (3): package:flutter_test/flutter_test.dart, package:word_down/main.dart, main
 
 ### Community 41 - "3. Singleton Services Layer (`lib/services/`)"
 Cohesion: 0.29
@@ -234,11 +264,11 @@ Nodes (7): 3. Singleton Services Layer (`lib/services/`), `DatabaseService` (`da
 
 ### Community 47 - "State"
 Cohesion: 0.16
-Nodes (17): HomeScreen, _HomeScreenState, LearningSessionScreen, _LearningSessionScreenState, ReviewScreen, _ReviewScreenState, CompareWithSection, _CompareWithSectionState (+9 more)
+Nodes (17): HomeScreen, _HomeScreenState, LearningSessionScreen, _LearningSessionScreenState, CompareWithSection, _CompareWithSectionState, SelectableImage, _SelectableImageState (+9 more)
 
 ### Community 48 - "review_question_service.dart"
-Cohesion: 0.05
-Nodes (41): Future, _buildPreparedQuestion, _completedQuestions, _completedQuestionsByWord, _currentSessionQueue, currentVariant, currentVariantIndex, _deleteAudioFile (+33 more)
+Cohesion: 0.04
+Nodes (44): Future, _buildPreparedQuestion, _completedQuestions, _completedQuestionsByWord, _currentSessionQueue, currentVariant, currentVariantIndex, _deleteAudioFile (+36 more)
 
 ### Community 49 - "app.js"
 Cohesion: 0.83
@@ -285,8 +315,8 @@ Cohesion: 0.05
 Nodes (41): _chromiumFullVersion, _chromiumMajorVersion, _cs64Adjustment0, _cs64Adjustment1, _cs64Coefficients, _cs64Digest, _cs64Factor, EdgeTtsService (+33 more)
 
 ## Knowledge Gaps
-- **822 isolated node(s):** `main`, `DefaultFirebaseOptions`, `web`, `android`, `windows` (+817 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 965 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **830 isolated node(s):** `main`, `DefaultFirebaseOptions`, `web`, `android`, `windows` (+825 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 972 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
@@ -295,11 +325,11 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `WebviewController` connect `webview_windows_stub.dart` to `word_view_screen.dart`?**
   _High betweenness centrality (0.031) - this node is a cross-community bridge._
 - **Why does `WordData` connect `word.dart` to `learning_session_screen.dart`, `word_view_screen.dart`, `review_question_service.dart`, `review_screen.dart`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **Why does `ProgressService` connect `database_service.dart` to `learning_session_screen.dart`, `progress_service.dart`, `review_screen.dart`?**
-  _High betweenness centrality (0.007) - this node is a cross-community bridge._
+  _High betweenness centrality (0.006) - this node is a cross-community bridge._
 - **What connects `main`, `DefaultFirebaseOptions`, `web` to the rest of the system?**
-  _822 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _830 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Win32Window` be split into smaller, more focused modules?**
   _Cohesion score 0.05311676909569798 - nodes in this community are weakly interconnected._
 - **Should `word_view_screen.dart` be split into smaller, more focused modules?**
