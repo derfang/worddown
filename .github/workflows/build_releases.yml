@@ -180,7 +180,7 @@ jobs:
           # Create release if it doesn't exist, and set as latest for official tags
           if [ "${{ steps.release_info.outputs.IS_PRERELEASE }}" = "false" ]; then
             gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --latest --title "WordDown $TAG" --notes "Official multi-platform release of WordDown ($TAG) for Android and Windows."
-            gh release edit "$TAG" --latest || true
+            gh release edit "$TAG" --draft=false --latest || true
           else
             gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --title "WordDown $TAG" --notes "Preview build for Android and Windows."
           fi
