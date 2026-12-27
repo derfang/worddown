@@ -252,6 +252,25 @@ class MediaCacheService {
         await jsonFile.delete();
         print('Deleted JSON cache for word $wordId');
       }
+
+      // Delete any pronunciation audio files for this word (e.g. <wordId>_dict_en-us.mp3)
+      final cacheRoot = Directory('${dir.path}/wordup_cache');
+      if (await cacheRoot.exists()) {
+        final prefix = '${wordId}_';
+        await for (final entity in cacheRoot.list(followLinks: false)) {
+          if (entity is File) {
+            final name = entity.uri.pathSegments.isNotEmpty
+                ? entity.uri.pathSegments.last
+                : '';
+            if (name.startsWith(prefix) && name.endsWith('.mp3')) {
+              try {
+                await entity.delete();
+                print('Deleted audio cache $name for word $wordId');
+              } catch (_) {}
+            }
+          }
+        }
+      }
     } catch (e) {
       print('Error clearing cache for word $wordId: $e');
     }

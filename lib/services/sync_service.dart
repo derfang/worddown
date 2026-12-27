@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'progress_service.dart';
+import 'cache_manager_service.dart';
 
 class SyncService {
   static final SyncService _instance = SyncService._internal();
@@ -169,6 +170,7 @@ class SyncService {
       }
 
       await ProgressService().saveAllLocal();
+      CacheManagerService.collectGarbage();
       addLog('Sync completed successfully.');
     } catch (e) {
       final String formattedError;

@@ -78,6 +78,7 @@ class WordupApi {
     String wordId, {
     String? wordText,
     bool isPrefetch = false,
+    bool persistToDisk = true,
     void Function(Map<String, dynamic> extraData)? onExtraDataLoaded,
   }) async {
     Map<String, dynamic>? data;
@@ -126,7 +127,7 @@ class WordupApi {
     if (needsCdnFetch) {
       data = await _downloadWord(wordId, wordText: wordText);
       if (_isValidWordData(data)) {
-        if (!kIsWeb && localFile != null) {
+        if (persistToDisk && !kIsWeb && localFile != null) {
           await localFile.writeAsString(json.encode(data));
         }
         if (kIsWeb) _webMemoryCache[wordId] = data;
@@ -146,7 +147,7 @@ class WordupApi {
             if (zannData.isNotEmpty) {
               if (zannData.containsKey('ZannQuotes')) currentData['ZannQuotes'] = zannData['ZannQuotes'];
               if (zannData.containsKey('ZannSenses')) currentData['ZannSenses'] = zannData['ZannSenses'];
-              if (!kIsWeb && localFile != null && _isValidWordData(currentData)) {
+              if (persistToDisk && !kIsWeb && localFile != null && _isValidWordData(currentData)) {
                 await localFile.writeAsString(json.encode(currentData));
               }
             }
@@ -156,7 +157,7 @@ class WordupApi {
             if (zannData.isNotEmpty) {
               if (zannData.containsKey('ZannQuotes')) currentData['ZannQuotes'] = zannData['ZannQuotes'];
               if (zannData.containsKey('ZannSenses')) currentData['ZannSenses'] = zannData['ZannSenses'];
-              if (!kIsWeb && localFile != null && _isValidWordData(currentData)) {
+              if (persistToDisk && !kIsWeb && localFile != null && _isValidWordData(currentData)) {
                 await localFile.writeAsString(json.encode(currentData));
               }
               if (onExtraDataLoaded != null) {

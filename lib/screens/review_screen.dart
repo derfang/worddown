@@ -11,6 +11,7 @@ import '../models/word.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'word_view_screen.dart';
 import '../widgets/cached_media_image.dart';
+import '../utils/blank_masker.dart';
 
 class ReviewScreen extends StatefulWidget {
   @override
@@ -920,11 +921,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
     final quote = _questionData as WordQuote;
     final author = quote.authorName;
 
-    final pattern = RegExp(
-      RegExp.escape(_currentDictWord!.text),
-      caseSensitive: false,
-    );
-    final maskedQuote = quote.text.replaceAll(pattern, '_______');
+    final maskedQuote =
+        BlankMasker.mask(quote.text, _currentDictWord!.text).maskedText;
 
     return _buildQuestionContainer(
       'Complete the quote by $author:',
@@ -982,11 +980,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
   Widget _buildExampleQuestion() {
     final example = _questionData as String;
 
-    final pattern = RegExp(
-      RegExp.escape(_currentDictWord!.text),
-      caseSensitive: false,
-    );
-    final maskedExample = example.replaceAll(pattern, '_______');
+    final maskedExample =
+        BlankMasker.mask(example, _currentDictWord!.text).maskedText;
 
     return _buildQuestionContainer(
       'Fill in the blank:',
@@ -1121,11 +1116,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
   Widget _buildCompareQuestion() {
     final comp = _questionData as WordComparison;
 
-    final pattern = RegExp(
-      r'\b' + RegExp.escape(_currentDictWord!.text) + r'(s|es|ed|ing|d)?\b',
-      caseSensitive: false,
-    );
-    final masked = comp.text.replaceAll(pattern, '_______');
+    final masked =
+        BlankMasker.mask(comp.text, _currentDictWord!.text).maskedText;
 
     return _buildQuestionContainer(
       'Fill in the blank for this comparison:',

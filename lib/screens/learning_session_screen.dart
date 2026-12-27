@@ -12,6 +12,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'word_view_screen.dart';
 import '../services/review_question_service.dart';
 import '../widgets/cached_media_image.dart';
+import '../utils/blank_masker.dart';
 
 enum SessionStep { view, test, finished }
 
@@ -186,14 +187,25 @@ class _LearningSessionScreenState extends State<LearningSessionScreen> {
         ...freshDistractors.map((d) => ReviewOption(d.id, d.meaning, false)),
       ];
     } else if (variant.type == 'example' && prepared.wordData != null) {
-      final sensesWithEx = prepared.wordData!.senses.where((s) => s.ex.isNotEmpty).toList();
+      final sensesWithEx = prepared.wordData!.senses
+          .where((s) =>
+              s.ex.trim().isNotEmpty &&
+              BlankMasker.canMask(s.ex, prepared.word.text))
+          .toList();
       if (sensesWithEx.isNotEmpty) {
         sensesWithEx.shuffle();
         questionData = sensesWithEx.first.ex;
       }
     } else if (variant.type == 'quote' && prepared.wordData != null && prepared.wordData!.quotes.isNotEmpty) {
-      final quotes = prepared.wordData!.quotes.toList()..shuffle();
-      questionData = quotes.first;
+      final quotes = prepared.wordData!.quotes
+          .where((q) =>
+              q.text.trim().isNotEmpty &&
+              BlankMasker.canMask(q.text, prepared.word.text))
+          .toList();
+      if (quotes.isNotEmpty) {
+        quotes.shuffle();
+        questionData = quotes.first;
+      }
     }
     options.shuffle();
 
@@ -777,11 +789,8 @@ class _LearningSessionScreenState extends State<LearningSessionScreen> {
     final quote = _questionData as WordQuote;
     final author = quote.authorName;
 
-    final pattern = RegExp(
-      RegExp.escape(_currentDictWord!.text),
-      caseSensitive: false,
-    );
-    final maskedQuote = quote.text.replaceAll(pattern, '_______');
+    final maskedQuote =
+        BlankMasker.mask(quote.text, _currentDictWord!.text).maskedText;
 
     return _buildQuestionContainer(
       'Complete the quote by $author:',
@@ -839,11 +848,8 @@ class _LearningSessionScreenState extends State<LearningSessionScreen> {
   Widget _buildExampleQuestion() {
     final example = _questionData as String;
 
-    final pattern = RegExp(
-      RegExp.escape(_currentDictWord!.text),
-      caseSensitive: false,
-    );
-    final maskedExample = example.replaceAll(pattern, '_______');
+    final maskedExample =
+        BlankMasker.mask(example, _currentDictWord!.text).maskedText;
 
     return _buildQuestionContainer(
       'Fill in the blank:',
@@ -978,11 +984,8 @@ class _LearningSessionScreenState extends State<LearningSessionScreen> {
   Widget _buildCompareQuestion() {
     final comp = _questionData as WordComparison;
 
-    final pattern = RegExp(
-      r'\b' + RegExp.escape(_currentDictWord!.text) + r'(s|es|ed|ing|d)?\b',
-      caseSensitive: false,
-    );
-    final masked = comp.text.replaceAll(pattern, '_______');
+    final masked =
+        BlankMasker.mask(comp.text, _currentDictWord!.text).maskedText;
 
     return _buildQuestionContainer(
       'Fill in the blank for this comparison:',

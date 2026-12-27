@@ -2,6 +2,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:word_down/services/cache_manager_service.dart';
+import 'package:word_down/services/progress_service.dart';
 
 class FakePathProviderPlatform extends PathProviderPlatform {
   final String tempDir;
@@ -124,5 +125,68 @@ void main() {
     final statsAfter = await CacheManagerService.getCacheStats();
     expect(statsAfter.totalCount, 0);
     expect(statsAfter.totalBytes, 0);
+  });
+
+  test('extractWordId parses json, mp3, and numeric media directories', () {
+    expect(CacheManagerService.extractWordId('101.json'), 101);
+    expect(CacheManagerService.extractWordId('102_dict_en-us.mp3'), 102);
+    expect(CacheManagerService.extractWordId('103_dict_en-uk.mp3'), 103);
+    expect(CacheManagerService.extractWordId('104', isDirectory: true), 104);
+    expect(CacheManagerService.extractWordId('README.txt'), isNull);
+    expect(CacheManagerService.extractWordId('temp', isDirectory: true), isNull);
+  });
+
+  test('inspectUnusedCache and collectGarbage keep active words and sweep unused', () async {
+    final cacheDir = Directory('${tempDir.path}/wordup_cache');
+    await cacheDir.create(recursive: true);
+
+    // Active word 101 (keep all)
+    await File('${cacheDir.path}/101.json').writeAsBytes(List.filled(100, 1));
+    await File('${cacheDir.path}/101_dict_en-us.mp3').writeAsBytes(List.filled(200, 2));
+    final activeMediaDir = Directory('${cacheDir.path}/101');
+    await activeMediaDir.create(recursive: true);
+    await File('${activeMediaDir.path}/img1.jpg').writeAsBytes(List.filled(300, 3));
+
+    // Unused word 102 (sweep all)
+    await File('${cacheDir.path}/102.json').writeAsBytes(List.filled(150, 1));
+    await File('${cacheDir.path}/102_dict_en-us.mp3').writeAsBytes(List.filled(250, 2));
+    await File('${cacheDir.path}/102_dict_en-uk.mp3').writeAsBytes(List.filled(250, 2));
+    final unusedMediaDir = Directory('${cacheDir.path}/102');
+    await unusedMediaDir.create(recursive: true);
+    await File('${unusedMediaDir.path}/img.webp').writeAsBytes(List.filled(400, 3));
+
+    // Dry-run inspect should not delete anything
+    final preview = await CacheManagerService.inspectUnusedCache(activeWordIds: {101});
+    expect(preview.wordCount, 1);
+    expect(preview.fileCount, 4);
+    expect(preview.bytes, 1050);
+    expect(await File('${cacheDir.path}/102.json').exists(), isTrue);
+
+    // Real GC should delete unused 102 assets and keep active 101 assets
+    final freed = await CacheManagerService.collectGarbage(activeWordIds: {101});
+    expect(freed.wordCount, 1);
+    expect(freed.fileCount, 4);
+    expect(freed.bytes, 1050);
+
+    expect(await File('${cacheDir.path}/101.json').exists(), isTrue);
+    expect(await File('${cacheDir.path}/101_dict_en-us.mp3').exists(), isTrue);
+    expect(await File('${activeMediaDir.path}/img1.jpg').exists(), isTrue);
+
+    expect(await File('${cacheDir.path}/102.json').exists(), isFalse);
+    expect(await File('${cacheDir.path}/102_dict_en-us.mp3').exists(), isFalse);
+    expect(await File('${cacheDir.path}/102_dict_en-uk.mp3').exists(), isFalse);
+    expect(await unusedMediaDir.exists(), isFalse);
+  });
+
+  test('collectGarbage safety guard skips cleanup when ProgressService is empty', () async {
+    ProgressService().resetForTesting();
+    final cacheDir = Directory('${tempDir.path}/wordup_cache');
+    await cacheDir.create(recursive: true);
+    await File('${cacheDir.path}/999.json').writeAsBytes(List.filled(100, 1));
+
+    final freed = await CacheManagerService.collectGarbage();
+    expect(freed.wordCount, 0);
+    expect(freed.fileCount, 0);
+    expect(await File('${cacheDir.path}/999.json').exists(), isTrue);
   });
 }

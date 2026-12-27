@@ -672,6 +672,15 @@ class ProgressService {
 
   List<int> get queuedWordsToLearn => _queuedWordsToLearn.toList();
 
+  Set<int> get activeCachedWordIds => {
+    ..._progressMap.keys.where((id) => !_knownWordIds.contains(id)),
+    ..._queuedWordsToLearn,
+  };
+
+  bool isActiveWord(int wordId) =>
+      (!_knownWordIds.contains(wordId) && _progressMap.containsKey(wordId)) ||
+      _queuedWordsToLearn.contains(wordId);
+
   /// Marks a word as already known, bypassing the learning process
   Future<void> markAsKnown(int wordId) async {
     _progressMap.remove(wordId);

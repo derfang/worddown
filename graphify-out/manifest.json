@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "lib/main.dart": {
-    "mtime": 1789680742.8493452,
-    "seen": 1789680776.4942546,
-    "ast_hash": "c60e31c7f1c0429ce571c23d12d1a4f5",
+    "mtime": 1798391092.7346606,
+    "seen": 1798391209.7559304,
+    "ast_hash": "90895842ce12ba11effdb88c590b949c",
     "semantic_hash": ""
   },
   "lib/models/word.dart": {
@@ -180,9 +180,9 @@
     "semantic_hash": ""
   },
   "lib/screens/learning_session_screen.dart": {
-    "mtime": 1793126605.5917926,
-    "seen": 1793126909.5649612,
-    "ast_hash": "8f10eac05b272a9413e3c3813edf8478",
+    "mtime": 1798391049.4440386,
+    "seen": 1798391209.7559304,
+    "ast_hash": "354254460c65641ff74fa7bbb7a8d03d",
     "semantic_hash": ""
   },
   "lib/screens/login_screen.dart": {
@@ -192,15 +192,15 @@
     "semantic_hash": ""
   },
   "lib/screens/review_screen.dart": {
-    "mtime": 1793748895.698286,
-    "seen": 1793749209.6567922,
-    "ast_hash": "236578272b02b4462a27dd16cf684cb4",
+    "mtime": 1798391049.3448336,
+    "seen": 1798391209.7559304,
+    "ast_hash": "3210d496bc3313471c898a3b4e8a14cf",
     "semantic_hash": ""
   },
   "lib/screens/settings_screen.dart": {
-    "mtime": 1791279550.9086392,
-    "seen": 1791279587.8605745,
-    "ast_hash": "83c989ae5d49001e69bdade50f2b0662",
+    "mtime": 1798391092.9634688,
+    "seen": 1798391209.7559304,
+    "ast_hash": "75dcee5f3922bf7773d96ce5e63b6ff8",
     "semantic_hash": ""
   },
   "lib/screens/word_list_screen.dart": {
@@ -210,9 +210,9 @@
     "semantic_hash": ""
   },
   "lib/screens/word_view_screen.dart": {
-    "mtime": 1791279538.3270414,
-    "seen": 1791279587.8605745,
-    "ast_hash": "448bd997ced260f1aec1b8f4502072ef",
+    "mtime": 1798391117.591544,
+    "seen": 1798391209.7559304,
+    "ast_hash": "dd552eaa422146055291192241e591e0",
     "semantic_hash": ""
   },
   "lib/services/database_service.dart": {
@@ -228,15 +228,15 @@
     "semantic_hash": ""
   },
   "lib/services/media_cache_service.dart": {
-    "mtime": 1789546875.1271539,
-    "seen": 1789547223.9350944,
-    "ast_hash": "e45f3ba8b8c0cd19436e23657ba8d7c7",
+    "mtime": 1798391063.461865,
+    "seen": 1798391209.7559304,
+    "ast_hash": "303368a624d49984f66cbf572729fac3",
     "semantic_hash": ""
   },
   "lib/services/progress_service.dart": {
-    "mtime": 1791747653.6063516,
-    "seen": 1791747796.4625647,
-    "ast_hash": "41590c7cbcb0d6c1df5e840602af2b0b",
+    "mtime": 1798391092.637439,
+    "seen": 1798391209.7559304,
+    "ast_hash": "e5491acc460881ae7d579febb62596b8",
     "semantic_hash": ""
   },
   "lib/services/settings_service.dart": {
@@ -246,15 +246,15 @@
     "semantic_hash": ""
   },
   "lib/services/sync_service.dart": {
-    "mtime": 1791747472.9002278,
-    "seen": 1791747796.4625647,
-    "ast_hash": "b37a1f16387640069c9313043b193499",
+    "mtime": 1798391092.8623586,
+    "seen": 1798391209.7559304,
+    "ast_hash": "d95aea2649d573dfcc04f4408a2e4052",
     "semantic_hash": ""
   },
   "lib/services/wordup_api.dart": {
-    "mtime": 1792006838.9277883,
-    "seen": 1792008979.4397678,
-    "ast_hash": "0387d09f1c06c7a446ae2045c0eb2fd5",
+    "mtime": 1798391063.5513542,
+    "seen": 1798391209.7559304,
+    "ast_hash": "15f6254b20fa45282a1158358ff537b2",
     "semantic_hash": ""
   },
   "lib/stubs/webview_windows_stub.dart": {
@@ -438,9 +438,9 @@
     "semantic_hash": ""
   },
   "windows/runner/win32_window.cpp": {
-    "mtime": 1779084376.0,
-    "seen": 1788528900.736998,
-    "ast_hash": "571eb8234dbc2661be03aa5f2a4d2fca",
+    "mtime": 1798391049.5380993,
+    "seen": 1798391209.7559304,
+    "ast_hash": "48a1ea4f8a4583fc2e3edcd88c5fb0b9",
     "semantic_hash": ""
   },
   "windows/runner/win32_window.h": {
@@ -528,9 +528,9 @@
     "semantic_hash": ""
   },
   "pubspec.yaml": {
-    "mtime": 1793126925.6437063,
-    "seen": 1793749209.6567922,
-    "ast_hash": "6a03d15ff1d632818a16adacc5145899",
+    "mtime": 1793749222.061264,
+    "seen": 1798391209.7559304,
+    "ast_hash": "412034050841861bbd60fb98f88720aa",
     "semantic_hash": ""
   },
   "review_words.txt": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "lib/services/translation_service.dart": {
-    "mtime": 1788893462.2906208,
-    "seen": 1788893902.4517288,
-    "ast_hash": "879fff3b51688c1c42da82f0bf3d1956",
+    "mtime": 1798391093.1587033,
+    "seen": 1798391209.7559304,
+    "ast_hash": "eccd211ee84ca4106cb407807c93b06f",
     "semantic_hash": ""
   },
   "scripts/stealth_sync.py": {
@@ -960,9 +960,9 @@
     "semantic_hash": ""
   },
   "lib/services/review_question_service.dart": {
-    "mtime": 1793748836.5495017,
-    "seen": 1793749209.6567922,
-    "ast_hash": "f5981d99e45ae137efb02d8a61d7e391",
+    "mtime": 1798391049.2533166,
+    "seen": 1798391209.7559304,
+    "ast_hash": "8e48efefe79c4dd24a3643a211e1fd35",
     "semantic_hash": ""
   },
   ".agents/rules/release-builds.md": {
@@ -996,15 +996,15 @@
     "semantic_hash": ""
   },
   "lib/services/cache_manager_service.dart": {
-    "mtime": 1789494431.0694904,
-    "seen": 1789494805.7508676,
-    "ast_hash": "88229d87f5122921c5029daa769329fb",
+    "mtime": 1798391063.646808,
+    "seen": 1798391209.7559304,
+    "ast_hash": "af0b9130f4b3dc8074c5effa65272921",
     "semantic_hash": ""
   },
   "test/cache_manager_test.dart": {
-    "mtime": 1789494695.810717,
-    "seen": 1789494805.7508676,
-    "ast_hash": "0c329145af0e6389604dfe77c7f156f3",
+    "mtime": 1798391118.050786,
+    "seen": 1798391209.7559304,
+    "ast_hash": "f69b3540ba52289e052c95d0abb8b716",
     "semantic_hash": ""
   },
   "docs/CODEBASE_MAP.md": {
@@ -1041,6 +1041,30 @@
     "mtime": 1793749098.688783,
     "seen": 1793749209.6567922,
     "ast_hash": "26bb022311f06f3cad0de019f99adbcd",
+    "semantic_hash": ""
+  },
+  ".agents/plugins.json": {
+    "mtime": 1795699138.4561589,
+    "seen": 1798391209.7549314,
+    "ast_hash": "dc4c15c32bacd2516f00b9c7639d70ba",
+    "semantic_hash": ""
+  },
+  "lib/utils/blank_masker.dart": {
+    "mtime": 1798391167.7103581,
+    "seen": 1798391209.7559304,
+    "ast_hash": "5982eec035d9c6b618b8149cb13accf8",
+    "semantic_hash": ""
+  },
+  "test/blank_masker_test.dart": {
+    "mtime": 1798391117.810146,
+    "seen": 1798391209.7559304,
+    "ast_hash": "7aff9dbf2ba5a77c907bdaf8fd70239a",
+    "semantic_hash": ""
+  },
+  "test/translation_service_test.dart": {
+    "mtime": 1798391118.2987318,
+    "seen": 1798391209.7559304,
+    "ast_hash": "e7298fdee2bf0aa7ddb7266ecf0e08bd",
     "semantic_hash": ""
   }
 }

@@ -15,6 +15,7 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   final SettingsService _settingsService = SettingsService();
   AppCacheStats? _cacheStats;
+  CacheGcStats? _unusedCacheStats;
   bool _loadingStats = false;
 
   @override
@@ -27,11 +28,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (!mounted) return;
     setState(() => _loadingStats = true);
     final stats = await CacheManagerService.getCacheStats();
+    final unused = await CacheManagerService.inspectUnusedCache();
     if (!mounted) return;
     setState(() {
       _cacheStats = stats;
+      _unusedCacheStats = unused;
       _loadingStats = false;
     });
+  }
+
+  Future<void> _cleanUnusedCache() async {
+    final freed = await CacheManagerService.collectGarbage();
+    await _refreshCacheStats();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          freed.hasUnused
+              ? 'Cleaned ${freed.wordCount} unused words (${freed.fileCount} files, ${freed.formattedSize} freed).'
+              : 'No unused cache files found.',
+        ),
+        backgroundColor: const Color(0xFF1E293B),
+      ),
+    );
   }
 
   Future<void> _clearWordDefinitions() async {
@@ -405,7 +424,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               const SizedBox(height: 8),
               const Text(
-                'Show a concise native translation next to the word in the word view screen.',
+                'Show multiple native dictionary meanings (Wiktionary & Dictionary) with expandable part-of-speech details in Word View.',
                 style: TextStyle(color: Colors.white60, fontSize: 13),
               ),
               const SizedBox(height: 16),
@@ -788,6 +807,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
             const Divider(color: Colors.white12, height: 28),
 
+            // 4. Clean Unused Cache (Garbage Collector)
+            _buildCategoryRow(
+              icon: Icons.cleaning_services_outlined,
+              iconColor: Colors.tealAccent,
+              title: 'Clean Unused Cache',
+              subtitle: (_unusedCacheStats?.hasUnused ?? false)
+                  ? '${_unusedCacheStats!.wordCount} unused words (${_unusedCacheStats!.fileCount} files) • ${_unusedCacheStats!.formattedSize}'
+                  : 'All cached files belong to active words',
+              hasItems: _unusedCacheStats?.hasUnused ?? false,
+              onClear: _cleanUnusedCache,
+              buttonLabel: 'Clean',
+            ),
+
+            const Divider(color: Colors.white12, height: 28),
+
             // Clear All Cache Action Button
             SizedBox(
               width: double.infinity,
@@ -843,6 +877,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     required String subtitle,
     required bool hasItems,
     required VoidCallback onClear,
+    String buttonLabel = 'Clear',
   }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4.0),
@@ -882,7 +917,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ),
             onPressed: hasItems ? onClear : null,
-            child: const Text('Clear', style: TextStyle(fontSize: 12)),
+            child: Text(buttonLabel, style: const TextStyle(fontSize: 12)),
           ),
         ],
       ),

@@ -81,7 +81,8 @@ class _WordViewScreenState extends State<WordViewScreen>
   String? _currentlyPlayingTextId;
   bool _isSentenceLoading = false;
   Map<String, int> _learningWords = {};
-  String? _translatedWord;
+  WordTranslationResult? _translation;
+  bool _isTranslationExpanded = false;
 
   void _setCardLayout(WordCardLayout layout) {
     setState(() => _cardLayout = layout);
@@ -130,13 +131,166 @@ class _WordViewScreenState extends State<WordViewScreen>
     final wordText =
         widget.wordText ?? DatabaseService.getWordById(widget.wordId)?.text;
     if (wordText == null || wordText.trim().isEmpty) return;
-    TranslationService().translate(wordText).then((trans) {
-      if (mounted && trans != null && trans.isNotEmpty) {
+    TranslationService().translateRich(wordText).then((trans) {
+      if (mounted && trans != null && trans.topMeanings.isNotEmpty) {
         setState(() {
-          _translatedWord = trans;
+          _translation = trans;
         });
       }
     });
+  }
+
+  Widget _buildTranslationBadge({
+    EdgeInsets margin = const EdgeInsets.only(bottom: 20),
+  }) {
+    final trans = _translation;
+    if (trans == null || trans.topMeanings.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final lang = SettingsService().translationLanguage;
+    final isRtl = lang == 'fa' || lang == 'ar';
+    final canExpand = trans.hasExpandableDetails;
+
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Container(
+        margin: margin,
+        decoration: BoxDecoration(
+          color: Colors.teal.withOpacity(0.12),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: Colors.tealAccent.withOpacity(0.3),
+          ),
+        ),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: canExpand
+                ? () {
+                    setState(() {
+                      _isTranslationExpanded = !_isTranslationExpanded;
+                    });
+                  }
+                : null,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              child: AnimatedSize(
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeOut,
+                alignment: Alignment.topLeft,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.translate,
+                          color: Colors.tealAccent,
+                          size: 16,
+                        ),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            trans.topMeanings.join(' • '),
+                            textDirection:
+                                isRtl ? TextDirection.rtl : TextDirection.ltr,
+                            style: const TextStyle(
+                              color: Colors.tealAccent,
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        if (canExpand) ...[
+                          const SizedBox(width: 6),
+                          Icon(
+                            _isTranslationExpanded
+                                ? Icons.keyboard_arrow_up_rounded
+                                : Icons.keyboard_arrow_down_rounded,
+                            color: Colors.tealAccent.withOpacity(0.85),
+                            size: 18,
+                          ),
+                        ],
+                      ],
+                    ),
+                    if (_isTranslationExpanded && canExpand) ...[
+                      const SizedBox(height: 10),
+                      Divider(
+                        color: Colors.tealAccent.withOpacity(0.18),
+                        height: 1,
+                      ),
+                      const SizedBox(height: 8),
+                      ...trans.groups.map((group) {
+                        final posLabel = group.partOfSpeech.isNotEmpty
+                            ? group.partOfSpeech
+                            : 'meaning';
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 6),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 2,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.tealAccent.withOpacity(0.12),
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: Text(
+                                  posLabel,
+                                  style: TextStyle(
+                                    color: Colors.tealAccent.withOpacity(0.9),
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: 0.4,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Flexible(
+                                child: Text(
+                                  group.meanings.join(' • '),
+                                  textDirection: isRtl
+                                      ? TextDirection.rtl
+                                      : TextDirection.ltr,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 13.5,
+                                    height: 1.35,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      }),
+                      if (trans.source.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 2),
+                          child: Text(
+                            trans.source,
+                            style: const TextStyle(
+                              color: Colors.white38,
+                              fontSize: 10,
+                              letterSpacing: 0.2,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   Map<String, int> _getLearningWords() {
@@ -1167,47 +1321,11 @@ class _WordViewScreenState extends State<WordViewScreen>
                               ),
                               SizedBox(height: 32),
                             ],
-                            if (_translatedWord != null &&
-                                _translatedWord!.isNotEmpty) ...[
-                              Align(
-                                alignment: Alignment.centerLeft,
-                                child: Container(
-                                  margin: const EdgeInsets.only(bottom: 20),
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 14,
-                                    vertical: 8,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: Colors.teal.withOpacity(0.12),
-                                    borderRadius: BorderRadius.circular(12),
-                                    border: Border.all(
-                                      color: Colors.tealAccent.withOpacity(0.3),
-                                    ),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      const Icon(
-                                        Icons.translate,
-                                        color: Colors.tealAccent,
-                                        size: 16,
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Flexible(
-                                        child: Text(
-                                          _translatedWord!,
-                                          style: const TextStyle(
-                                            color: Colors.tealAccent,
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
+                            if (_translation != null &&
+                                _translation!.topMeanings.isNotEmpty)
+                              _buildTranslationBadge(
+                                margin: const EdgeInsets.only(bottom: 20),
                               ),
-                            ],
                             if (data.usage.isNotEmpty) ...[
                               Container(
                                 margin: const EdgeInsets.only(bottom: 24),
@@ -1902,41 +2020,10 @@ class _WordViewScreenState extends State<WordViewScreen>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 12),
-            if (_translatedWord != null && _translatedWord!.isNotEmpty) ...[
-              Container(
+            if (_translation != null && _translation!.topMeanings.isNotEmpty)
+              _buildTranslationBadge(
                 margin: const EdgeInsets.only(bottom: 16),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.teal.withOpacity(0.12),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.tealAccent.withOpacity(0.3)),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.translate,
-                      color: Colors.tealAccent,
-                      size: 16,
-                    ),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        _translatedWord!,
-                        style: const TextStyle(
-                          color: Colors.tealAccent,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
               ),
-            ],
             Container(
               width: double.infinity,
               margin: const EdgeInsets.only(bottom: 24),

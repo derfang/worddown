@@ -8,6 +8,7 @@ import 'database_service.dart';
 import 'wordup_api.dart';
 import 'media_cache_service.dart';
 import '../models/word.dart';
+import '../utils/blank_masker.dart';
 
 class ReviewOption {
   final int id;
@@ -451,12 +452,22 @@ class ReviewQuestionService {
       final isQuote = type == 'quote';
       if (isQuote) {
         if (data == null || data.quotes.isEmpty) return null;
-        final quote = (data.quotes.toList()..shuffle()).first;
-        questionData = quote;
+        final validQuotes = data.quotes
+            .where((q) =>
+                q.text.trim().isNotEmpty &&
+                BlankMasker.canMask(q.text, word.text))
+            .toList();
+        if (validQuotes.isEmpty) return null;
+        validQuotes.shuffle();
+        questionData = validQuotes.first;
       } else {
-        if (data == null || !data.senses.any((s) => s.ex.isNotEmpty))
-          return null;
-        final sensesWithEx = data.senses.where((s) => s.ex.isNotEmpty).toList();
+        if (data == null) return null;
+        final sensesWithEx = data.senses
+            .where((s) =>
+                s.ex.trim().isNotEmpty &&
+                BlankMasker.canMask(s.ex, word.text))
+            .toList();
+        if (sensesWithEx.isEmpty) return null;
         sensesWithEx.shuffle();
         final sense = sensesWithEx.first;
         questionData = sense.ex;
@@ -508,6 +519,7 @@ class ReviewQuestionService {
               d.id.toString(),
               wordText: d.text,
               isPrefetch: true,
+              persistToDisk: ProgressService().isActiveWord(d.id),
             );
             if (json.isNotEmpty) {
               final wd = WordData.fromJson(d.id, json);
@@ -569,13 +581,11 @@ class ReviewQuestionService {
     } else if (type == 'compare') {
       if (data == null || data.comparisons.isEmpty) return null;
 
-      // Only keep comparisons whose text actually contains the target word
-      final pattern = RegExp(
-        r'\b' + RegExp.escape(word.text) + r'(s|es|ed|ing|d)?\b',
-        caseSensitive: false,
-      );
+      // Only keep comparisons whose text actually contains a maskable form of the target word
       final validComps = data.comparisons
-          .where((c) => pattern.hasMatch(c.text))
+          .where((c) =>
+              c.text.trim().isNotEmpty &&
+              BlankMasker.canMask(c.text, word.text))
           .toList();
       if (validComps.isEmpty) return null;
 
