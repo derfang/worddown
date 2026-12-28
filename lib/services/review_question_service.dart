@@ -38,6 +38,7 @@ class PreparedReviewQuestion {
   final String? wordAudioPath;
   String? exampleAudioPath;
   Future<String?>? exampleAudioFuture;
+  String? exampleAudioText;
   final String? exampleText;
 
   PreparedReviewQuestion({
@@ -49,10 +50,47 @@ class PreparedReviewQuestion {
     this.wordAudioPath,
     this.exampleAudioPath,
     this.exampleAudioFuture,
+    this.exampleAudioText,
     this.exampleText,
   });
 
   QuestionTypeVariant get currentVariant => variants[currentVariantIndex];
+
+  /// Returns true if the preloaded example audio matches [displayedExample].
+  bool matchesExampleAudio(String displayedExample) {
+    final target = displayedExample.trim();
+    return target.isNotEmpty &&
+        exampleAudioText != null &&
+        exampleAudioText!.trim() == target;
+  }
+
+  /// Starts synthesizing `'For example, [text]'` in the background if not
+  /// already cached or in flight for that exact sentence.
+  void prefetchExampleAudio(String text) {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty) return;
+    if (matchesExampleAudio(trimmed) &&
+        (exampleAudioPath != null || exampleAudioFuture != null)) {
+      return;
+    }
+    exampleAudioText = trimmed;
+    exampleAudioPath = null;
+    final sentenceText = 'For example, $trimmed';
+    exampleAudioFuture = () async {
+      try {
+        final path = await WordupApi.getSentenceAudioPath(
+          sentenceText,
+          isUk: false,
+        );
+        if (exampleAudioText == trimmed) {
+          exampleAudioPath = path;
+        }
+        return path;
+      } catch (_) {
+        return null;
+      }
+    }();
+  }
 }
 
 class ReviewQuestionService {
@@ -351,17 +389,6 @@ class ReviewQuestionService {
       );
     } catch (_) {}
 
-    String? exampleText;
-    if (wordData != null) {
-      final sensesWithEx = wordData.senses
-          .where((s) => s.ex.trim().isNotEmpty)
-          .toList();
-      if (sensesWithEx.isNotEmpty) {
-        sensesWithEx.shuffle();
-        exampleText = sensesWithEx.first.ex.trim();
-      }
-    }
-
     // 4. Pre-make ALL available question type variants for instant shuffle
     final settings = SettingsService();
     List<String> types = [];
@@ -399,6 +426,10 @@ class ReviewQuestionService {
       return null;
     }
 
+    // Derive exampleText from the generated 'example' variant when available so
+    // preloaded TTS audio always matches the sentence shown on the card.
+    final String? exampleText = resolveExampleText(variants, wordData);
+
     final prepared = PreparedReviewQuestion(
       word: word,
       wordData: wordData,
@@ -412,19 +443,7 @@ class ReviewQuestionService {
 
     // Asynchronously kick off Edge TTS sentence audio synthesis without blocking question readiness
     if (exampleText != null && exampleText.isNotEmpty) {
-      final sentenceText = 'For example, $exampleText';
-      prepared.exampleAudioFuture = () async {
-        try {
-          final path = await WordupApi.getSentenceAudioPath(
-            sentenceText,
-            isUk: false,
-          );
-          prepared.exampleAudioPath = path;
-          return path;
-        } catch (_) {
-          return null;
-        }
-      }();
+      prepared.prefetchExampleAudio(exampleText);
     }
 
     if (index != null) {
@@ -432,6 +451,32 @@ class ReviewQuestionService {
     }
     _completedQuestionsByWord[wordId] = prepared;
     return prepared;
+  }
+
+  /// Selects the canonical example sentence for a prepared question, preferring
+  /// the generated `'example'` variant's sentence so UI text and preloaded TTS
+  /// audio stay synchronized even if the user shuffles question types.
+  @visibleForTesting
+  static String? resolveExampleText(
+    List<QuestionTypeVariant> variants,
+    WordData? wordData,
+  ) {
+    for (final v in variants) {
+      if (v.type == 'example' && v.questionData is String) {
+        final qEx = (v.questionData as String).trim();
+        if (qEx.isNotEmpty) return qEx;
+      }
+    }
+    if (wordData != null) {
+      final sensesWithEx = wordData.senses
+          .where((s) => s.ex.trim().isNotEmpty)
+          .toList();
+      if (sensesWithEx.isNotEmpty) {
+        sensesWithEx.shuffle();
+        return sensesWithEx.first.ex.trim();
+      }
+    }
+    return null;
   }
 
   Future<QuestionTypeVariant?> _generateVariant(

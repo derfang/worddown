@@ -195,6 +195,7 @@ class _LearningSessionScreenState extends State<LearningSessionScreen> {
       if (sensesWithEx.isNotEmpty) {
         sensesWithEx.shuffle();
         questionData = sensesWithEx.first.ex;
+        prepared.prefetchExampleAudio(sensesWithEx.first.ex);
       }
     } else if (variant.type == 'quote' && prepared.wordData != null && prepared.wordData!.quotes.isNotEmpty) {
       final quotes = prepared.wordData!.quotes
@@ -291,8 +292,7 @@ class _LearningSessionScreenState extends State<LearningSessionScreen> {
       return _activePreparedQuestion!.exampleText!;
     }
     if (_currentWordData != null) {
-      final senses = _currentWordData!.senses.toList()..shuffle();
-      for (final s in senses) {
+      for (final s in _currentWordData!.senses) {
         if (s.ex.trim().isNotEmpty) {
           return s.ex.trim();
         }
@@ -326,18 +326,22 @@ class _LearningSessionScreenState extends State<LearningSessionScreen> {
     if (word == null) return;
 
     final activeQuestion = _activePreparedQuestion;
+    final displayedExample = _getCurrentExample().trim();
 
     final Future<String?> sentenceAudioFuture = () async {
-      if (activeQuestion?.exampleAudioPath != null &&
-          activeQuestion!.exampleAudioPath!.isNotEmpty) {
-        return activeQuestion.exampleAudioPath;
-      }
-      if (activeQuestion?.exampleAudioFuture != null) {
-        final res = await activeQuestion!.exampleAudioFuture;
-        if (res != null && res.isNotEmpty) return res;
+      if (activeQuestion != null &&
+          activeQuestion.matchesExampleAudio(displayedExample)) {
+        if (activeQuestion.exampleAudioPath != null &&
+            activeQuestion.exampleAudioPath!.isNotEmpty) {
+          return activeQuestion.exampleAudioPath;
+        }
+        if (activeQuestion.exampleAudioFuture != null) {
+          final res = await activeQuestion.exampleAudioFuture;
+          if (res != null && res.isNotEmpty) return res;
+        }
       }
       try {
-        String example = _getCurrentExample();
+        String example = displayedExample;
         if (example.isEmpty && _currentWordData == null) {
           final json = await WordupApi.fetchWordData(
             word.id.toString(),
@@ -1177,8 +1181,10 @@ class _LearningSessionScreenState extends State<LearningSessionScreen> {
           } catch (_) {}
         }
         if (matchingSense == null) {
-          final senses = _currentWordData!.senses.toList()..shuffle();
-          matchingSense = senses.first;
+          matchingSense = _currentWordData!.senses.firstWhere(
+            (s) => s.ex.trim().isNotEmpty,
+            orElse: () => _currentWordData!.senses.first,
+          );
         }
         meaning = matchingSense.de;
         if (example.isEmpty) {

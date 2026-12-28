@@ -180,9 +180,9 @@
     "semantic_hash": ""
   },
   "lib/screens/learning_session_screen.dart": {
-    "mtime": 1798391049.4440386,
-    "seen": 1798391209.7559304,
-    "ast_hash": "354254460c65641ff74fa7bbb7a8d03d",
+    "mtime": 1798454282.8209212,
+    "seen": 1798454427.4209673,
+    "ast_hash": "892da7696b9b2f62dde7c5dc29a76c96",
     "semantic_hash": ""
   },
   "lib/screens/login_screen.dart": {
@@ -192,9 +192,9 @@
     "semantic_hash": ""
   },
   "lib/screens/review_screen.dart": {
-    "mtime": 1798391049.3448336,
-    "seen": 1798391209.7559304,
-    "ast_hash": "3210d496bc3313471c898a3b4e8a14cf",
+    "mtime": 1798454282.6992152,
+    "seen": 1798454427.4209673,
+    "ast_hash": "7965984d5ce8fdf455bd32c38014344d",
     "semantic_hash": ""
   },
   "lib/screens/settings_screen.dart": {
@@ -528,9 +528,9 @@
     "semantic_hash": ""
   },
   "pubspec.yaml": {
-    "mtime": 1793749222.061264,
-    "seen": 1798391209.7559304,
-    "ast_hash": "412034050841861bbd60fb98f88720aa",
+    "mtime": 1798399626.5967588,
+    "seen": 1798454427.4209673,
+    "ast_hash": "ece873d3d4570a054214689c0f42c9d9",
     "semantic_hash": ""
   },
   "review_words.txt": {
@@ -558,9 +558,9 @@
     "semantic_hash": ""
   },
   "windows/CMakeLists.txt": {
-    "mtime": 1788650850.3718786,
-    "seen": 1788714669.318088,
-    "ast_hash": "ee485860da55d1e3edee7720e287c8da",
+    "mtime": 1798392736.055764,
+    "seen": 1798454427.4209673,
+    "ast_hash": "6ca60d57a6ddf00e9da887e108edadab",
     "semantic_hash": ""
   },
   "windows/flutter/CMakeLists.txt": {
@@ -960,9 +960,9 @@
     "semantic_hash": ""
   },
   "lib/services/review_question_service.dart": {
-    "mtime": 1798391049.2533166,
-    "seen": 1798391209.7559304,
-    "ast_hash": "8e48efefe79c4dd24a3643a211e1fd35",
+    "mtime": 1798454282.5942943,
+    "seen": 1798454427.4209673,
+    "ast_hash": "0dba5a37cb238d7238f458e5e85e4d45",
     "semantic_hash": ""
   },
   ".agents/rules/release-builds.md": {
@@ -1026,9 +1026,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/build_releases.yml": {
-    "mtime": 1792065373.5234568,
-    "seen": 1792065559.1347008,
-    "ast_hash": "a6e641116b3495fcb14bb1921438e8bf",
+    "mtime": 1798399626.3418803,
+    "seen": 1798454427.4209673,
+    "ast_hash": "788262841a7119bf0d356eab57b019cd",
     "semantic_hash": ""
   },
   "test/edge_tts_drm_test.dart": {
@@ -1065,6 +1065,12 @@
     "mtime": 1798391118.2987318,
     "seen": 1798391209.7559304,
     "ast_hash": "e7298fdee2bf0aa7ddb7266ecf0e08bd",
+    "semantic_hash": ""
+  },
+  "test/review_example_audio_sync_test.dart": {
+    "mtime": 1798454282.9365153,
+    "seen": 1798454427.4209673,
+    "ast_hash": "4752345ef86094b1568e8b4b6f4ea5e9",
     "semantic_hash": ""
   }
 }
